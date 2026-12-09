@@ -1,0 +1,55 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "runtime_versions": {
+    "numpy": "2.5.5",
+    "ncnn": "1.0.20261020"
+  },
+  "export_versions": {
+    "numpy": "2.5.5",
+    "onnx": "1.23.2",
+    "pnnx": "20261020"
+  },
+  "threads": 1,
+  "warmup": 20,
+  "runs": 100,
+  "parity": [
+    {
+      "case": 0,
+      "max_abs_error": 1.1920928955078125e-07,
+      "top_channel": 3
+    },
+    {
+      "case": 1,
+      "max_abs_error": 1.1920928955078125e-07,
+      "top_channel": 3
+    },
+    {
+      "case": 2,
+      "max_abs_error": 0.0,
+      "top_channel": 3
+    }
+  ],
+  "timings": {
+    "read_npy": {
+      "median_ms": 0.060266,
+      "p95_ms": 0.106481
+    },
+    "preprocess_to_mat": {
+      "median_ms": 0.010125,
+      "p95_ms": 0.014422
+    },
+    "extractor_and_cpu_inference": {
+      "median_ms": 0.009033,
+      "p95_ms": 0.011907
+    },
+    "postprocess": {
+      "median_ms": 0.012584,
+      "p95_ms": 0.017231
+    },
+    "end_to_end": {
+      "median_ms": 0.093,
+      "p95_ms": 0.149419
+    }
+  }
+}
